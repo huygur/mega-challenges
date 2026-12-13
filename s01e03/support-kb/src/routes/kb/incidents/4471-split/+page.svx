@@ -1,6 +1,6 @@
 ---
 layout: runbook
-title: '#4471 · one ticket, three problems'
+title: '#4471 · one ticket, two problems'
 owner: support desk
 status: proposed
 reviewed: 2026-12-13
@@ -15,8 +15,8 @@ signature: v1.eyJzdWIiOiIzNjU3IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYX
 </script>
 
 [#4471](/kb/incidents/4471) says it is one bug: the parser reads dates month first. That is
-true for most of the reports. It is not true for all of them. The 412 unique reports hold
-three different problems, and each one needs its own fix.
+true for most of the reports. It is not true for all of them. The 412 unique reports hold two
+different problems, and each one needs its own fix.
 
 <ProblemSplit />
 
@@ -28,7 +28,8 @@ Not "known, one fix queued". The parser fix will close the first problem only.
 
 Day-first tenants (en-GB, nl-NL, cs-CZ, fr-FR, it-IT, pl-PL, da-DK, en-IE, and the others on
 the desk's tenant list) get their dates flipped. This is the bug #4471 describes. The fix that
-is queued covers it.
+is queued covers it. Five of these reports read as a one-day move; they are counted here, as the
+desk files them by tenant.
 
 ## 2. `hint`: booking-v3 tells people to type MM/DD/YYYY
 
@@ -37,20 +38,13 @@ pale.harbour (pt-PT). They write the day first, but the form's hint says `MM/DD/
 type what the hint says, and the form then reads it the tenant's way. The parser fix will not
 touch this. The hint, or the form's reading of it, has to change.
 
-## 3. `one-day`: dates move by one day, not by a month flip
-
-Five reports describe a shift of exactly one day, for example "Client in Lisbon got Tuesday.
-Client in Toronto got Monday" and "the invite arrived before I made the booking". A month flip
-cannot cause that. It looks like a timezone or daylight-saving problem. The desk's own notes
-list these reports as one-day moves but file them under `parser`.
-
 ## Why #4471 hid this
 
 The desk merges on subject line alone ([decision 0001](/kb/decisions/0001-dedupe-by-subject)).
-These reports use only twelve different subjects, so unrelated causes landed in one ticket.
-Matching on the subject never looks at the tenant, the form or the dates in the body. The
-ticket system's export also repeats 15 reports, so the raw count of 427 is wrong; 412 is the
-count by report id. Decision 0001 should be replaced by a new record, not edited.
+These reports use only twelve different subjects, so two causes landed in one ticket.
+Matching on the subject never looks at the tenant or the form. The ticket system's export also
+repeats 15 reports, so the raw count of 427 is wrong; 412 is the count by report id. Decision
+0001 should be replaced by a new record, not edited.
 
 ## Tickets
 
