@@ -1,0 +1,60 @@
+---
+layout: runbook
+title: '#4471 · one ticket, three problems'
+owner: support desk
+status: proposed
+reviewed: 2026-12-13
+signature: v1.eyJzdWIiOiIzNjU3IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTcxNzQwNTgsImV4cCI6MTc5NzI2MDQ1OH0.chL9NxZWZktzlMuHCG_wcQ_uZnbNnOeU3-giaGjxrmo
+---
+
+<script>
+  import ProblemSplit from '#lib/kb/ProblemSplit.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+  const signature = 'v1.eyJzdWIiOiIzNjU3IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTcxNzQwNTgsImV4cCI6MTc5NzI2MDQ1OH0.chL9NxZWZktzlMuHCG_wcQ_uZnbNnOeU3-giaGjxrmo';
+</script>
+
+[#4471](/kb/incidents/4471) says it is one bug: the parser reads dates month first. That is
+true for most of the reports. It is not true for all of them. The 412 unique reports hold
+three different problems, and each one needs its own fix.
+
+<ProblemSplit />
+
+<Callout>
+Not "known, one fix queued". The parser fix will close the first problem only.
+</Callout>
+
+## 1. `parser`: the shared parser reads dates month first
+
+Day-first tenants (en-GB, nl-NL, cs-CZ, fr-FR, it-IT, pl-PL, da-DK, en-IE, and the others on
+the desk's tenant list) get their dates flipped. This is the bug #4471 describes. The fix that
+is queued covers it.
+
+## 2. `hint`: booking-v3 tells people to type MM/DD/YYYY
+
+Three tenants run the booking-v3 form: alder.physio (de-DE), copper.studio (es-ES) and
+pale.harbour (pt-PT). They write the day first, but the form's hint says `MM/DD/YYYY`. People
+type what the hint says, and the form then reads it the tenant's way. The parser fix will not
+touch this. The hint, or the form's reading of it, has to change.
+
+## 3. `one-day`: dates move by one day, not by a month flip
+
+Five reports describe a shift of exactly one day, for example "Client in Lisbon got Tuesday.
+Client in Toronto got Monday" and "the invite arrived before I made the booking". A month flip
+cannot cause that. It looks like a timezone or daylight-saving problem. The desk's own notes
+list these reports as one-day moves but file them under `parser`.
+
+## Why #4471 hid this
+
+The desk merges on subject line alone ([decision 0001](/kb/decisions/0001-dedupe-by-subject)).
+These reports use only twelve different subjects, so unrelated causes landed in one ticket.
+Matching on the subject never looks at the tenant, the form or the dates in the body. The
+ticket system's export also repeats 15 reports, so the raw count of 427 is wrong; 412 is the
+count by report id. Decision 0001 should be replaced by a new record, not edited.
+
+## Tickets
+
+Each problem has its own ticket in the repo that holds this page. Its report count matches
+the table above.
+
+<RenderStamp {signature} />
