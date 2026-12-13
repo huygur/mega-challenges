@@ -1,8 +1,8 @@
 ---
 layout: runbook
-title: '#4471 · one ticket, two problems'
+title: '#4471 · one ticket, two problems, both closed'
 owner: support desk
-status: proposed
+status: closed
 reviewed: 2026-12-13
 signature: v1.eyJzdWIiOiIzNjU3IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTcxNzQwNTgsImV4cCI6MTc5NzI2MDQ1OH0.chL9NxZWZktzlMuHCG_wcQ_uZnbNnOeU3-giaGjxrmo
 ---
@@ -28,7 +28,7 @@ Not "known, one fix queued". The parser fix will close the first problem only.
 
 Day-first tenants (en-GB, nl-NL, cs-CZ, fr-FR, it-IT, pl-PL, da-DK, en-IE, and the others on
 the desk's tenant list) get their dates flipped. This is the bug #4471 describes. The fix that
-is queued covers it. Five of these reports read as a one-day move; they are counted here, as the
+is queued covers it. **Outcome: fixed** ("fix(dates): parse dd/mm for eu locales", engineering update, 5 Oct). Five of these reports read as a one-day move; they are counted here, as the
 desk files them by tenant.
 
 ## 2. `hint`: booking-v3 tells people to type MM/DD/YYYY
@@ -36,7 +36,7 @@ desk files them by tenant.
 Three tenants run the booking-v3 form: alder.physio (de-DE), copper.studio (es-ES) and
 pale.harbour (pt-PT). They write the day first, but the form's hint says `MM/DD/YYYY`. People
 type what the hint says, and the form then reads it the tenant's way. The parser fix will not
-touch this. The hint, or the form's reading of it, has to change.
+touch this. The hint, or the form's reading of it, has to change. **Outcome: won't fix**, because the booking-v3 form is retired (engineering update, 5 Oct).
 
 ## Why #4471 hid this
 
